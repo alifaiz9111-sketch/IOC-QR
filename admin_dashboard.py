@@ -630,7 +630,7 @@ if st.session_state.user_role == "admin":
             st.markdown(
                 '<div class="dark-box" style="text-align:center;padding:42px 24px;max-width:720px;margin:16px auto;">'
                 '<div style="font-size:20px;font-weight:700;color:#ffffff;margin-bottom:8px;">Ready to Reveal Winners</div>'
-                '<div style="font-size:25px;color:#808495;margin-bottom:22px;">Official Mega Lucky Draw Countdown (20th Position to 1st Position)</div>'
+                '<div style="font-size:20px;color:#808495;margin-bottom:22px;">Official Mega Lucky Draw Countdown (20th Position to 1st Position)</div>'
                 '</div>',
                 unsafe_allow_html=True
             )
