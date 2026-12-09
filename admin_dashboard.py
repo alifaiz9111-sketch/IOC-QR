@@ -251,33 +251,72 @@ if not st.session_state.authenticated:
     st.stop()
 
 # ==============================================================================
-# EXECUTIVE ADMIN DASHBOARD ONLY (EXACT DEVELOPER DARK SLATE THEME • ZERO EMOJIS)
+# EXECUTIVE ADMIN DASHBOARD ONLY (HARDCODED 60-CANDIDATE DATA • TWO-STAGE FLOW)
 # ==============================================================================
 if st.session_state.user_role == "admin":
-    EMBEDDED_19_PLUS_1 = [
-        {"rank": 1, "name": "Akshat Bhardwaj", "phone": "89XXXX9956", "ro_code": "138854", "ro_name": "TRINATH SERVICE STATION", "sales_area": "Barasat RSA", "bill_no": "587940", "prize": "Apple iPhone 17 Pro Max"},
-        {"rank": 2, "name": "Rio das", "phone": "62XXXX4145", "ro_code": "196643", "ro_name": "PAUL CHOWDHURY ENTERP", "sales_area": "Barasat RSA", "bill_no": "207725", "prize": "vivo 5G Smartphone"},
-        {"rank": 3, "name": "Ruma Barat", "phone": "97XXXX7829", "ro_code": "164774", "ro_name": "MADHABI SERVICE STN", "sales_area": "Garia RSA", "bill_no": "534165", "prize": "vivo 5G Smartphone"},
-        {"rank": 4, "name": "Anupam Mukhopadhyay", "phone": "89XXXX8987", "ro_code": "190654", "ro_name": "PRASADPUR SERVICE STATION", "sales_area": "Garia RSA", "bill_no": "340068", "prize": "vivo 5G Smartphone"},
-        {"rank": 5, "name": "Amitava Pal", "phone": "81XXXX4776", "ro_code": "338777", "ro_name": "SOUTHERN FUEL SERVICE", "sales_area": "Garia RSA", "bill_no": "222530", "prize": "vivo 5G Smartphone"},
-        {"rank": 6, "name": "Hirak Mukherjee", "phone": "70XXXX2240", "ro_code": "191100", "ro_name": "MANMATHA SERVICE CENTRE", "sales_area": "Kalyani RSA", "bill_no": "55566", "prize": "vivo 5G Smartphone"},
-        {"rank": 7, "name": "Khyati Chopra", "phone": "84XXXX4168", "ro_code": "138056", "ro_name": "LAUHATI SERVICE STN", "sales_area": "Kolkata New Town RSA", "bill_no": "206886", "prize": "vivo 5G Smartphone"},
-        {"rank": 8, "name": "Uma mondal", "phone": "90XXXX5784", "ro_code": "331989", "ro_name": "AGNIV SERVICE STATION", "sales_area": "Kolkata New Town RSA", "bill_no": "688346", "prize": "vivo 5G Smartphone"},
-        {"rank": 9, "name": "TAPAN KUMAR SARKAR", "phone": "98XXXX7296", "ro_code": "138621", "ro_name": "DELUXE SERVICE STN", "sales_area": "Kolkata South RSA", "bill_no": "407120", "prize": "vivo 5G Smartphone"},
-        {"rank": 10, "name": "Jadunathchauhan", "phone": "94XXXX9286", "ro_code": "138709", "ro_name": "LUXMI NARAYAN SER. STN", "sales_area": "Kolkata South RSA", "bill_no": "109073", "prize": "vivo 5G Smartphone"},
-        {"rank": 11, "name": "Mukesh Desai", "phone": "84XXXX2272", "ro_code": "190519", "ro_name": "JEET SERVICE STATION", "sales_area": "Kolkata South RSA", "bill_no": "295240", "prize": "vivo 5G Smartphone"},
-        {"rank": 12, "name": "Tushar Pujara", "phone": "91XXXX7213", "ro_code": "190523", "ro_name": "OM AUTO SERVICE CORPORATION", "sales_area": "Kolkata South RSA", "bill_no": "994231", "prize": "vivo 5G Smartphone"},
-        {"rank": 13, "name": "Saptarshi Dasgupta", "phone": "89XXXX2597", "ro_code": "137977", "ro_name": "B C DUTTA & BROTHERS", "sales_area": "Kolkata-North RSA", "bill_no": "808822", "prize": "vivo 5G Smartphone"},
-        {"rank": 14, "name": "Pooja Verma", "phone": "96XXXX8345", "ro_code": "138661", "ro_name": "HIRJEE AUTO CENTRE", "sales_area": "Kolkata-North RSA", "bill_no": "489947", "prize": "vivo 5G Smartphone"},
-        {"rank": 15, "name": "Monali Paswan", "phone": "98XXXX0269", "ro_code": "189016", "ro_name": "HAPPY SERVICE STATION", "sales_area": "Kolkata-North RSA", "bill_no": "962116", "prize": "vivo 5G Smartphone"},
-        {"rank": 16, "name": "Myra Kotecha", "phone": "97XXXX1600", "ro_code": "191111", "ro_name": "THE JANATA S/STATION", "sales_area": "Kolkata-North RSA", "bill_no": "506656", "prize": "vivo 5G Smartphone"},
-        {"rank": 17, "name": "Madhurima Midya", "phone": "96XXXX8692", "ro_code": "151172", "ro_name": "MA DURGA FUEL STN", "sales_area": "Krishnanagar RSA", "bill_no": "138810", "prize": "vivo 5G Smartphone"},
-        {"rank": 18, "name": "Priyanka Dutta", "phone": "94XXXX6972", "ro_code": "240739", "ro_name": "G.Q.MONDAL SERVICE STATION", "sales_area": "24 Parganas(S) RSA", "bill_no": "546568", "prize": "vivo 5G Smartphone"},
-        {"rank": 19, "name": "Kakoli De-Sarkar", "phone": "94XXXX1919", "ro_code": "385566", "ro_name": "ADHOC MATRI MONDIR FUEL STATION", "sales_area": "Kolkata New Town RSA", "bill_no": "169743", "prize": "vivo 5G Smartphone"},
-        {"rank": 20, "name": "Yuvaan Bhojani", "phone": "97XXXX3991", "ro_code": "392418", "ro_name": "ADHOC MAA SIDDHESHWARI FUEL STATION", "sales_area": "Kalyani RSA", "bill_no": "783884", "prize": "vivo 5G Smartphone"},
+    SHORTLISTED_60_DATA = [
+        {'group_no': 1, 'group_name': 'A', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Barasat RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '138019', 'ro_name': 'GOURIPUR SERVICE STN(I-460)', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '2879', 'customer_name': 'MD RABIUL ISLAM', 'phone_number': '8240164510', 'bill_number': '213379', 'fuel_grade': 'XP95', 'amount': '2,000.00', 'scan_timestamp_ist': '2026-10-22 20:40:50.620223'},
+        {'group_no': 1, 'group_name': 'A', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Barasat RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '138078', 'ro_name': 'ROY SERVICE STATION (I-515)', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '12217', 'customer_name': 'Pritam Sur', 'phone_number': '8215233031', 'bill_number': '679939', 'fuel_grade': 'XP95', 'amount': '517.00', 'scan_timestamp_ist': '2026-10-27 11:22:33'},
+        {'group_no': 1, 'group_name': 'A', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Barasat RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '138854', 'ro_name': 'TRINATH SERVICE STATION (I-548)', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '28376', 'customer_name': 'Tirthankar Banerjee', 'phone_number': '9759029619', 'bill_number': '668001', 'fuel_grade': 'MS', 'amount': '644.00', 'scan_timestamp_ist': '2026-11-12 08:40:53'},
+        {'group_no': 2, 'group_name': 'B', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Barasat RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '191111', 'ro_name': 'THE JANATA S/STATION', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '22760', 'customer_name': 'Ahana Bose', 'phone_number': '8210862600', 'bill_number': '541366', 'fuel_grade': 'MS', 'amount': '651.00', 'scan_timestamp_ist': '2026-11-07 21:07:01'},
+        {'group_no': 2, 'group_name': 'B', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Barasat RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '191111', 'ro_name': 'THE JANATA S/STATION', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '26084', 'customer_name': 'Aniruddh Murmu', 'phone_number': '8921728690', 'bill_number': '593048', 'fuel_grade': 'MS', 'amount': '626.00', 'scan_timestamp_ist': '2026-11-05 08:56:08'},
+        {'group_no': 2, 'group_name': 'B', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Barasat RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '191111', 'ro_name': 'THE JANATA S/STATION', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '1329', 'customer_name': 'JULFIKKER SARDER', 'phone_number': '9933723818', 'bill_number': '-DUPLT', 'fuel_grade': 'MS', 'amount': '550.00', 'scan_timestamp_ist': '2026-10-21 12:10:27.14488'},
+        {'group_no': 3, 'group_name': 'C', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Garia RSA', 'district': 'SOUTH 24 PARGANAS', 'ro_code': '190654', 'ro_name': 'PRASADPUR SERVICE STATION', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '22207', 'customer_name': 'Aditi Bose', 'phone_number': '8192991626', 'bill_number': '236611', 'fuel_grade': 'XP100', 'amount': '551.00', 'scan_timestamp_ist': '2026-11-07 20:35:50'},
+        {'group_no': 3, 'group_name': 'C', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Garia RSA', 'district': 'SOUTH 24 PARGANAS', 'ro_code': '190654', 'ro_name': 'PRASADPUR SERVICE STATION', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '8619', 'customer_name': 'Anwesha Sikdar', 'phone_number': '9788384873', 'bill_number': '683202', 'fuel_grade': 'XP100', 'amount': '618.00', 'scan_timestamp_ist': '2026-10-25 13:39:24'},
+        {'group_no': 3, 'group_name': 'C', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Garia RSA', 'district': 'SOUTH 24 PARGANAS', 'ro_code': '190654', 'ro_name': 'PRASADPUR SERVICE STATION', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '15067', 'customer_name': 'Rakesh Pandya', 'phone_number': '8185003595', 'bill_number': '854107', 'fuel_grade': 'XP100', 'amount': '681.00', 'scan_timestamp_ist': '2026-11-01 21:07:07'},
+        {'group_no': 4, 'group_name': 'D', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Garia RSA', 'district': 'SOUTH 24 PARGANAS', 'ro_code': '277345', 'ro_name': 'KANUNGO CARFILLS', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '31620', 'customer_name': 'Rohan saha', 'phone_number': '9679424054', 'bill_number': 'K2638', 'fuel_grade': 'MS', 'amount': '784.15', 'scan_timestamp_ist': '2026-11-14 19:29:27.779576'},
+        {'group_no': 4, 'group_name': 'D', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Garia RSA', 'district': 'SOUTH 24 PARGANAS', 'ro_code': '247189', 'ro_name': 'KRISHNA SATHI', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '10120', 'customer_name': 'Debolina Verma', 'phone_number': '9083349914', 'bill_number': '484815', 'fuel_grade': 'MS', 'amount': '648.00', 'scan_timestamp_ist': '2026-10-28 08:07:36'},
+        {'group_no': 4, 'group_name': 'D', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Garia RSA', 'district': 'SOUTH 24 PARGANAS', 'ro_code': '247189', 'ro_name': 'KRISHNA SATHI', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '10126', 'customer_name': 'Debayan Mahato', 'phone_number': '9894004194', 'bill_number': '505896', 'fuel_grade': 'MS', 'amount': '577.00', 'scan_timestamp_ist': '2026-10-27 10:31:39'},
+        {'group_no': 5, 'group_name': 'E', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kalyani RSA', 'district': 'NADIA', 'ro_code': '191100', 'ro_name': 'MANMATHA SERVICE CENTRE', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '14490', 'customer_name': 'Binod Roy', 'phone_number': '9748308166', 'bill_number': '201039', 'fuel_grade': 'MS', 'amount': '570.00', 'scan_timestamp_ist': '2026-11-02 15:42:24.07106'},
+        {'group_no': 5, 'group_name': 'E', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kalyani RSA', 'district': 'NADIA', 'ro_code': '191100', 'ro_name': 'MANMATHA SERVICE CENTRE', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '14247', 'customer_name': 'Amit kumar Malakar', 'phone_number': '7602267673', 'bill_number': '200338', 'fuel_grade': 'MS', 'amount': '1,239.07', 'scan_timestamp_ist': '2026-11-01 15:38:10.247154'},
+        {'group_no': 5, 'group_name': 'E', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kalyani RSA', 'district': 'NADIA', 'ro_code': '191100', 'ro_name': 'MANMATHA SERVICE CENTRE', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '27609', 'customer_name': 'Debabrata Bandyopadhyay', 'phone_number': '9425215768', 'bill_number': '470098', 'fuel_grade': 'XP95', 'amount': '747.00', 'scan_timestamp_ist': '2026-11-10 21:10:39'},
+        {'group_no': 6, 'group_name': 'F', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata New Town RSA', 'district': 'KOLKATA', 'ro_code': '138817', 'ro_name': 'SWATI AUTO SERVICE(I-545)', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '28345', 'customer_name': 'Rupam Saha', 'phone_number': '8120087883', 'bill_number': '612345', 'fuel_grade': 'MS', 'amount': '579.00', 'scan_timestamp_ist': '2026-11-12 05:01:57'},
+        {'group_no': 6, 'group_name': 'F', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata New Town RSA', 'district': 'KOLKATA', 'ro_code': '138817', 'ro_name': 'SWATI AUTO SERVICE(I-545)', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '28340', 'customer_name': 'Pooja Jaiswal', 'phone_number': '9772123672', 'bill_number': '701132', 'fuel_grade': 'XP100', 'amount': '659.00', 'scan_timestamp_ist': '2026-11-12 11:25:23'},
+        {'group_no': 6, 'group_name': 'F', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata New Town RSA', 'district': 'KOLKATA', 'ro_code': '119941', 'ro_name': 'PRINCE SERVICE STATION((I-504)', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '25291', 'customer_name': 'Subham Bose', 'phone_number': '9703580086', 'bill_number': '976688', 'fuel_grade': 'XP100', 'amount': '568.00', 'scan_timestamp_ist': '2026-11-09 01:52:27'},
+        {'group_no': 7, 'group_name': 'G', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata New Town RSA', 'district': 'SOUTH 24 PARGANAS', 'ro_code': '138847', 'ro_name': 'SHANTANU CARFIL (11023-93482)', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '21750', 'customer_name': 'Hanruei', 'phone_number': '9020527538', 'bill_number': '275S37', 'fuel_grade': 'MS', 'amount': '500.00', 'scan_timestamp_ist': '2026-11-07 12:36:56.616322'},
+        {'group_no': 7, 'group_name': 'G', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata New Town RSA', 'district': 'KOLKATA', 'ro_code': '189017', 'ro_name': 'JAY-JAGANNATH SER STN', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '30948', 'customer_name': 'Pijush', 'phone_number': '8965510638', 'bill_number': '256369', 'fuel_grade': 'XP95', 'amount': '700.00', 'scan_timestamp_ist': '2026-11-14 03:06:48'},
+        {'group_no': 7, 'group_name': 'G', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata New Town RSA', 'district': 'SOUTH 24 PARGANAS', 'ro_code': '138847', 'ro_name': 'SHANTANU CARFIL (11023-93482)', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '23766', 'customer_name': 'Pari Sardar', 'phone_number': '9693019344', 'bill_number': '780648', 'fuel_grade': 'MS', 'amount': '663.00', 'scan_timestamp_ist': '2026-11-08 09:03:33'},
+        {'group_no': 8, 'group_name': 'H', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata New Town RSA', 'district': 'SOUTH 24 PARGANAS', 'ro_code': '251933', 'ro_name': 'LOKNATH SERVICE STATION', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '4913', 'customer_name': 'Akash thakur', 'phone_number': '8017407398', 'bill_number': '305565', 'fuel_grade': 'MS', 'amount': '1,010.00', 'scan_timestamp_ist': '2026-10-24 23:55:16.950127'},
+        {'group_no': 8, 'group_name': 'H', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata New Town RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '234210', 'ro_name': 'NEW TOWN FILLING STATION', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '27715', 'customer_name': 'Rukmini Bandyopadhyay', 'phone_number': '9826181319', 'bill_number': '219594', 'fuel_grade': 'MS', 'amount': '684.00', 'scan_timestamp_ist': '2026-11-11 00:54:33'},
+        {'group_no': 8, 'group_name': 'H', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata New Town RSA', 'district': 'SOUTH 24 PARGANAS', 'ro_code': '251933', 'ro_name': 'LOKNATH SERVICE STATION', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '11684', 'customer_name': 'Subhendu Samanta', 'phone_number': '8100415715', 'bill_number': '184569', 'fuel_grade': 'XP95', 'amount': '541.00', 'scan_timestamp_ist': '2026-10-28 19:11:58'},
+        {'group_no': 9, 'group_name': 'I', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata New Town RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '331989', 'ro_name': 'AGNIV SERVICE STATION', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '18539', 'customer_name': 'Hridaan Parmar', 'phone_number': '9141304380', 'bill_number': '562710', 'fuel_grade': 'MS', 'amount': '530.00', 'scan_timestamp_ist': '2026-10-30 20:49:27'},
+        {'group_no': 9, 'group_name': 'I', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata New Town RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '331989', 'ro_name': 'AGNIV SERVICE STATION', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '4697', 'customer_name': 'Hdhet usue', 'phone_number': '8920282728', 'bill_number': '728215', 'fuel_grade': 'XP95', 'amount': '3,200.00', 'scan_timestamp_ist': '2026-10-24 17:47:13.14235'},
+        {'group_no': 9, 'group_name': 'I', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata New Town RSA', 'district': 'SOUTH 24 PARGANAS', 'ro_code': '328658', 'ro_name': 'MATRI MONDIR FUEL STATION', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '24564', 'customer_name': 'Indranil Porel', 'phone_number': '9193267466', 'bill_number': '843977', 'fuel_grade': 'MS', 'amount': '626.00', 'scan_timestamp_ist': '2026-11-08 15:48:19'},
+        {'group_no': 10, 'group_name': 'J', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata South RSA', 'district': 'KOLKATA', 'ro_code': '137978', 'ro_name': 'BINNU ENTERPRISES', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '9231', 'customer_name': 'Debayan Purkait', 'phone_number': '9769494644', 'bill_number': '743280', 'fuel_grade': 'XP95', 'amount': '674.00', 'scan_timestamp_ist': '2026-10-29 12:29:51'},
+        {'group_no': 10, 'group_name': 'J', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata South RSA', 'district': 'KOLKATA', 'ro_code': '138637', 'ro_name': 'FILL IN CENTRE', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '27126', 'customer_name': 'Debanjali Samanta', 'phone_number': '9068683693', 'bill_number': '706494', 'fuel_grade': 'XP95', 'amount': '537.00', 'scan_timestamp_ist': '2026-11-11 14:29:44'},
+        {'group_no': 10, 'group_name': 'J', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata South RSA', 'district': 'KOLKATA', 'ro_code': '138633', 'ro_name': 'ENGINEERS AUTOMOBILE SER STN', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '28232', 'customer_name': 'Debarshi Dutta', 'phone_number': '8964960491', 'bill_number': '721584', 'fuel_grade': 'MS', 'amount': '514.00', 'scan_timestamp_ist': '2026-11-12 05:54:31'},
+        {'group_no': 11, 'group_name': 'K', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata South RSA', 'district': 'KOLKATA', 'ro_code': '138708', 'ro_name': 'LANSDOWNE SER. STN(I-714)', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '15637', 'customer_name': 'Alok Pawar', 'phone_number': '9870268241', 'bill_number': '791144', 'fuel_grade': 'XP100', 'amount': '500.00', 'scan_timestamp_ist': '2026-10-31 16:57:07'},
+        {'group_no': 11, 'group_name': 'K', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata South RSA', 'district': 'KOLKATA', 'ro_code': '138706', 'ro_name': 'LILA SERVICE STATION (I-449)', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '21789', 'customer_name': 'Ajay Pandey', 'phone_number': '9088287240', 'bill_number': '401783', 'fuel_grade': 'MS', 'amount': '600.00', 'scan_timestamp_ist': '2026-11-07 14:01:53.853979'},
+        {'group_no': 11, 'group_name': 'K', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata South RSA', 'district': 'KOLKATA', 'ro_code': '138706', 'ro_name': 'LILA SERVICE STATION (I-449)', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '13000', 'customer_name': 'Omkar Chauhan', 'phone_number': '8906370324', 'bill_number': '826251', 'fuel_grade': 'XP95', 'amount': '635.00', 'scan_timestamp_ist': '2026-10-29 17:10:23'},
+        {'group_no': 12, 'group_name': 'L', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata South RSA', 'district': 'SOUTH 24 PARGANAS', 'ro_code': '240739', 'ro_name': 'G.Q.MONDAL SERVICE STATION', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '334', 'customer_name': 'Subhankar Roy', 'phone_number': '9875548863', 'bill_number': '106136', 'fuel_grade': 'XP95', 'amount': '850.00', 'scan_timestamp_ist': '2026-10-18 18:52:22.342799'},
+        {'group_no': 12, 'group_name': 'L', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata South RSA', 'district': 'KOLKATA', 'ro_code': '190512', 'ro_name': 'SREE AUTOMOBILES STORES', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '20197', 'customer_name': 'Kabir Bose', 'phone_number': '9091524546', 'bill_number': '376200', 'fuel_grade': 'XP95', 'amount': '604.00', 'scan_timestamp_ist': '2026-11-06 06:04:43'},
+        {'group_no': 12, 'group_name': 'L', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata South RSA', 'district': 'KOLKATA', 'ro_code': '190512', 'ro_name': 'SREE AUTOMOBILES STORES', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '26285', 'customer_name': 'Sandipan Hemram', 'phone_number': '9483043451', 'bill_number': '928773', 'fuel_grade': 'XP95', 'amount': '539.00', 'scan_timestamp_ist': '2026-11-05 07:41:30'},
+        {'group_no': 13, 'group_name': 'M', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata South RSA', 'district': 'KOLKATA', 'ro_code': '359700', 'ro_name': 'COCO DUMAYUNE AVENUE', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '27910', 'customer_name': 'Bikash Bandyopadhyay', 'phone_number': '9438507801', 'bill_number': '296930', 'fuel_grade': 'MS', 'amount': '551.00', 'scan_timestamp_ist': '2026-11-11 01:41:34'},
+        {'group_no': 13, 'group_name': 'M', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata South RSA', 'district': 'KOLKATA', 'ro_code': '360126', 'ro_name': 'COCO NATURE PARK', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '27922', 'customer_name': 'Tanumoy Bandyopadhyay', 'phone_number': '9090422110', 'bill_number': '342121', 'fuel_grade': 'XP100', 'amount': '733.00', 'scan_timestamp_ist': '2026-11-11 10:39:26'},
+        {'group_no': 13, 'group_name': 'M', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata South RSA', 'district': 'KOLKATA', 'ro_code': '350562', 'ro_name': 'ARYA FUELS', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '27886', 'customer_name': 'Sutapa Mukhopadhyay', 'phone_number': '9897162554', 'bill_number': '339024', 'fuel_grade': 'MS', 'amount': '717.00', 'scan_timestamp_ist': '2026-11-11 12:32:29'},
+        {'group_no': 14, 'group_name': 'N', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata-North RSA', 'district': 'KOLKATA', 'ro_code': '137980', 'ro_name': 'DRIVE IN', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '9295', 'customer_name': 'Dola Santra', 'phone_number': '8124047448', 'bill_number': '751126', 'fuel_grade': 'XP100', 'amount': '563.00', 'scan_timestamp_ist': '2026-10-27 17:55:20'},
+        {'group_no': 14, 'group_name': 'N', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata-North RSA', 'district': 'KOLKATA', 'ro_code': '138044', 'ro_name': 'JALH INDOREWALLA& SONS', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '24717', 'customer_name': 'Samrat Sinha', 'phone_number': '6291436420', 'bill_number': '304133', 'fuel_grade': 'MS', 'amount': '701.00', 'scan_timestamp_ist': '2026-11-09 09:13:35.873896'},
+        {'group_no': 14, 'group_name': 'N', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata-North RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '138007', 'ro_name': 'DWARAKA SERVICE STATION', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '2973', 'customer_name': 'Ayush Singhal', 'phone_number': '9836954977', 'bill_number': '308243', 'fuel_grade': 'MS', 'amount': '3,435.95', 'scan_timestamp_ist': '2026-10-22 21:22:57.869341'},
+        {'group_no': 15, 'group_name': 'O', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata-North RSA', 'district': 'KOLKATA', 'ro_code': '138709', 'ro_name': 'LUXMI NARAYAN SER. STN (I-484)', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '944', 'customer_name': 'Sumit nandi', 'phone_number': '8617242866', 'bill_number': '308376', 'fuel_grade': 'MS', 'amount': '600.00', 'scan_timestamp_ist': '2026-10-20 14:24:19.384746'},
+        {'group_no': 15, 'group_name': 'O', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata-North RSA', 'district': 'KOLKATA', 'ro_code': '138709', 'ro_name': 'LUXMI NARAYAN SER. STN (I-484)', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '6660', 'customer_name': 'Rakesh Karmakar', 'phone_number': '9804593489', 'bill_number': '312204', 'fuel_grade': 'MS', 'amount': '567.35', 'scan_timestamp_ist': '2026-10-28 18:06:02.834969'},
+        {'group_no': 15, 'group_name': 'O', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata-North RSA', 'district': 'KOLKATA', 'ro_code': '138709', 'ro_name': 'LUXMI NARAYAN SER. STN (I-484)', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '4731', 'customer_name': 'Mita jana', 'phone_number': '9477620897', 'bill_number': '107067', 'fuel_grade': 'MS', 'amount': '500.00', 'scan_timestamp_ist': '2026-10-24 18:40:48.300618'},
+        {'group_no': 16, 'group_name': 'P', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata-North RSA', 'district': 'KOLKATA', 'ro_code': '149681', 'ro_name': 'SRI RAMKRISHNA SERVICE STATION', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '30851', 'customer_name': 'Pratyusha', 'phone_number': '8998704902', 'bill_number': '973248', 'fuel_grade': 'MS', 'amount': '738.00', 'scan_timestamp_ist': '2026-11-14 08:49:13'},
+        {'group_no': 16, 'group_name': 'P', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata-North RSA', 'district': 'KOLKATA', 'ro_code': '190499', 'ro_name': 'K.C.DAW & BROS (P) LTD.(CPG)', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '28439', 'customer_name': 'Tannistha Dutta', 'phone_number': '8123843713', 'bill_number': '938496', 'fuel_grade': 'MS', 'amount': '509.00', 'scan_timestamp_ist': '2026-11-12 12:28:57'},
+        {'group_no': 16, 'group_name': 'P', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata-North RSA', 'district': 'KOLKATA', 'ro_code': '150065', 'ro_name': 'RIKTA AUTO SERVICE (I-514)', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '19724', 'customer_name': 'Shivansh Mitra', 'phone_number': '8475396252', 'bill_number': '602888', 'fuel_grade': 'XP95', 'amount': '509.00', 'scan_timestamp_ist': '2026-10-21 06:26:42'},
+        {'group_no': 17, 'group_name': 'Q', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata-North RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '196643', 'ro_name': 'PAUL CHOWDHURY ENTERP(I-1031)', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '22249', 'customer_name': 'Myra Mitra', 'phone_number': '9736232658', 'bill_number': '132853', 'fuel_grade': 'XP95', 'amount': '565.00', 'scan_timestamp_ist': '2026-11-07 21:23:40'},
+        {'group_no': 17, 'group_name': 'Q', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata-North RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '196643', 'ro_name': 'PAUL CHOWDHURY ENTERP(I-1031)', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '11385', 'customer_name': 'Santanu Samui', 'phone_number': '9717234815', 'bill_number': '425173', 'fuel_grade': 'XP100', 'amount': '591.00', 'scan_timestamp_ist': '2026-10-29 12:04:21'},
+        {'group_no': 17, 'group_name': 'Q', 'group_type': 'Pure Group (5 ROs)', 'sales_area': 'Kolkata-North RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '212196', 'ro_name': 'M/S SINGH & RANJAN FUEL CENTRE', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '29939', 'customer_name': 'Nadia Mughal', 'phone_number': '9495220411', 'bill_number': '926593', 'fuel_grade': 'XP100', 'amount': '580.00', 'scan_timestamp_ist': '2026-11-13 00:54:32'},
+        {'group_no': 18, 'group_name': 'R', 'group_type': 'Merged Group (4 ROs)', 'sales_area': 'Barasat RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '229444', 'ro_name': 'OMNI AGENCY PVT. LTD', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '15537', 'customer_name': 'Anita Reddy', 'phone_number': '8988063989', 'bill_number': '234198', 'fuel_grade': 'XP100', 'amount': '575.00', 'scan_timestamp_ist': '2026-11-01 11:42:57'},
+        {'group_no': 18, 'group_name': 'R', 'group_type': 'Merged Group (4 ROs)', 'sales_area': 'Barasat RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '219257', 'ro_name': 'MAYA FUELS & SERVICES COMPANY', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '26465', 'customer_name': 'Himadri Pakhira', 'phone_number': '8901024206', 'bill_number': '378317', 'fuel_grade': 'XP100', 'amount': '600.00', 'scan_timestamp_ist': '2026-11-05 03:21:26'},
+        {'group_no': 18, 'group_name': 'R', 'group_type': 'Merged Group (4 ROs)', 'sales_area': 'Barasat RSA', 'district': 'NORTH 24 PARGANAS', 'ro_code': '219257', 'ro_name': 'MAYA FUELS & SERVICES COMPANY', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '16225', 'customer_name': 'Israil ali', 'phone_number': '7003194453', 'bill_number': '305165', 'fuel_grade': 'XP95', 'amount': '555.00', 'scan_timestamp_ist': '2026-11-02 21:36:04.447743'},
+        {'group_no': 19, 'group_name': 'S', 'group_type': 'Merged Group (4 ROs)', 'sales_area': 'Garia RSA', 'district': 'SOUTH 24 PARGANAS', 'ro_code': '372795', 'ro_name': 'SM RAPID REFUELS', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '4292', 'customer_name': 'সামসের আলি মোল্লা', 'phone_number': '7550903872', 'bill_number': '279281', 'fuel_grade': 'MS', 'amount': '510.00', 'scan_timestamp_ist': '2026-10-24 04:10:19.44598'},
+        {'group_no': 19, 'group_name': 'S', 'group_type': 'Merged Group (4 ROs)', 'sales_area': 'Kolkata New Town RSA', 'district': 'KOLKATA', 'ro_code': '391116', 'ro_name': 'ADHOC JAY-JAGANNATH SER STN', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '27962', 'customer_name': 'Madhurima Bandyopadhyay', 'phone_number': '9753753909', 'bill_number': '154155', 'fuel_grade': 'XP95', 'amount': '613.00', 'scan_timestamp_ist': '2026-11-11 06:11:03'},
+        {'group_no': 19, 'group_name': 'S', 'group_type': 'Merged Group (4 ROs)', 'sales_area': 'Garia RSA', 'district': 'SOUTH 24 PARGANAS', 'ro_code': '372795', 'ro_name': 'SM RAPID REFUELS', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '5164', 'customer_name': 'Md Sabnur Rana', 'phone_number': '7872086418', 'bill_number': '280313', 'fuel_grade': 'MS', 'amount': '510.00', 'scan_timestamp_ist': '2026-10-25 16:05:12.462033'},
+        {'group_no': 20, 'group_name': 'T', 'group_type': 'Merged Group (4 ROs)', 'sales_area': 'Krishnanagar RSA', 'district': 'NADIA', 'ro_code': '151172', 'ro_name': 'MA DURGA FUEL STN(I-1057)', 'rank_in_group': 1, 'selection_status': 'FINAL WINNER (1 of 20)', 'entry_id': '534', 'customer_name': 'Sujit shikari', 'phone_number': '6297862713', 'bill_number': '308751', 'fuel_grade': 'MS', 'amount': '1,060.00', 'scan_timestamp_ist': '2026-10-19 14:54:28.708418'},
+        {'group_no': 20, 'group_name': 'T', 'group_type': 'Merged Group (4 ROs)', 'sales_area': 'Krishnanagar RSA', 'district': 'NADIA', 'ro_code': '151172', 'ro_name': 'MA DURGA FUEL STN(I-1057)', 'rank_in_group': 2, 'selection_status': 'Backup Candidate #1 (2 of 3)', 'entry_id': '7399', 'customer_name': 'Amitava Maji', 'phone_number': '9497656625', 'bill_number': '580736', 'fuel_grade': 'XP100', 'amount': '622.96', 'scan_timestamp_ist': '2026-10-26 11:53:44'},
+        {'group_no': 20, 'group_name': 'T', 'group_type': 'Merged Group (4 ROs)', 'sales_area': 'Krishnanagar RSA', 'district': 'NADIA', 'ro_code': '151172', 'ro_name': 'MA DURGA FUEL STN(I-1057)', 'rank_in_group': 3, 'selection_status': 'Backup Candidate #2 (3 of 3)', 'entry_id': '339', 'customer_name': 'Sagar bin', 'phone_number': '9832161379', 'bill_number': '308280', 'fuel_grade': 'MS', 'amount': '500.00', 'scan_timestamp_ist': '2026-10-18 18:59:16.49186'},
     ]
 
-    # Exact Streamlit Dark Slate Theme matching screenshot (#0e1117 main, #262730 sidebar, #f37022 saffron)
     st.markdown(
         """
         <style>
@@ -360,7 +399,7 @@ if st.session_state.user_role == "admin":
             background-color: #0e1117;
             border: 1px solid #262730;
             border-radius: 10px;
-            padding: 18px 20px;
+            padding: 20px 22px;
             margin-bottom: 16px;
         }
         .dark-box-header {
@@ -380,8 +419,33 @@ if st.session_state.user_role == "admin":
             border: 1px solid #31333f;
             font-size: 12px;
             font-weight: 600;
-            padding: 3px 10px;
+            padding: 4px 10px;
             border-radius: 6px;
+        }
+        .winner-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .winner-detail-cell {
+            background-color: #161a23;
+            border: 1px solid #262730;
+            border-left: 3px solid #f37022;
+            border-radius: 8px;
+            padding: 12px 14px;
+        }
+        .winner-detail-lbl {
+            font-size: 11px;
+            color: #808495;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .winner-detail-val {
+            font-size: 14px;
+            color: #fafafa;
+            font-weight: 700;
+            margin-top: 3px;
         }
         .area-bar-chart {
             display: grid;
@@ -474,12 +538,42 @@ if st.session_state.user_role == "admin":
             color: #fafafa;
             vertical-align: middle;
         }
+        @media (max-width: 768px) {
+            .winner-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
         </style>
         """,
         unsafe_allow_html=True
     )
 
-    # Left Sidebar Block: IndianOil Logo, Name, Portal Label, Filters & Controls (Zero Emojis)
+    def ordinal_label(n: int) -> str:
+        if 11 <= (n % 100) <= 13:
+            suffix = "th"
+        else:
+            suffix = {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+        return f"{n}{suffix}"
+
+    grouped_candidates = {}
+    for item in SHORTLISTED_60_DATA:
+        g_no = int(item["group_no"])
+        grouped_candidates.setdefault(g_no, []).append(item)
+    for g_no in grouped_candidates:
+        grouped_candidates[g_no].sort(key=lambda x: int(x["rank_in_group"]))
+
+    if "admin_step" not in st.session_state:
+        st.session_state.admin_step = None
+    if "admin_stage_finished" not in st.session_state:
+        st.session_state.admin_stage_finished = False
+    if "admin_group_choice_idx" not in st.session_state:
+        st.session_state.admin_group_choice_idx = {g: 0 for g in range(1, 21)}
+
+    def get_active_winner_for_group(g_no: int) -> dict:
+        pool = grouped_candidates[g_no]
+        idx = st.session_state.admin_group_choice_idx.get(g_no, 0) % len(pool)
+        return pool[idx]
+
     with st.sidebar:
         sb_c1, sb_c2, sb_c3 = st.columns([0.8, 1.8, 0.8])
         with sb_c2:
@@ -495,113 +589,22 @@ if st.session_state.user_role == "admin":
         st.divider()
         st.markdown('<div style="font-size:16px;font-weight:700;color:#ffffff;margin-bottom:10px;">Filters &amp; Controls</div>', unsafe_allow_html=True)
 
-        if st.button("Refresh Data", use_container_width=True, key="admin_sb_refresh"):
-            st.cache_data.clear()
+        if st.button("Refresh / Reset Reveal", use_container_width=True, key="admin_sb_reset"):
+            st.session_state.admin_step = None
+            st.session_state.admin_stage_finished = False
+            st.session_state.admin_group_choice_idx = {g: 0 for g in range(1, 21)}
             st.rerun()
 
-        search_q = st.text_input(
-            "Search Bill / Winner / Phone",
-            value="",
-            placeholder="Type keyword...",
-            key="admin_winner_search"
-        ).strip().lower()
-
-    @st.cache_data(ttl=60)
-    def load_admin_winners():
-        base_dir = Path(__file__).resolve().parent
-        excel_path = base_dir / "19+1.xlsx"
-        target_path = str(excel_path) if excel_path.exists() else "19+1.xlsx"
-        records = None
-
-        if os.path.exists(target_path):
-            try:
-                df = pd.read_excel(target_path, dtype=str)
-                df.columns = [str(c).strip() for c in df.columns]
-
-                def find_col(candidates):
-                    for cand in candidates:
-                        for col in df.columns:
-                            if cand.lower() in col.lower():
-                                return col
-                    return None
-
-                col_rank = find_col(["rank", "position", "prize_no", "sl", "serial"])
-                col_name = find_col(["customer_name", "winner_name", "winner", "name"])
-                col_phone = find_col(["phone", "mobile", "contact"])
-                col_ro_code = find_col(["ro_code", "ro code", "outlet_code"])
-                col_ro_name = find_col(["ro_name", "ro name", "outlet_name", "station"])
-                col_area = find_col(["sales_area", "sales area", "rsa", "area", "district"])
-                col_bill = find_col(["bill", "receipt", "invoice"])
-                col_prize = find_col(["prize", "reward", "gift", "item"])
-
-                parsed = []
-                for idx, row in df.iterrows():
-                    raw_rank = None
-                    if col_rank and pd.notna(row[col_rank]):
-                        digits = re.findall(r"\d+", str(row[col_rank]))
-                        if digits:
-                            raw_rank = int(digits[0])
-                    if raw_rank is None:
-                        raw_rank = idx + 1
-
-                    raw_phone = str(row[col_phone]).strip() if col_phone and pd.notna(row[col_phone]) else ""
-                    masked_phone = (
-                        f"{raw_phone[:2]}XXXX{raw_phone[-4:]}"
-                        if len(raw_phone) == 10 and raw_phone.isdigit()
-                        else raw_phone
-                    )
-
-                    default_prize = "Apple iPhone 17 Pro Max" if raw_rank == 1 else "vivo 5G Smartphone"
-                    parsed.append({
-                        "rank": raw_rank,
-                        "name": str(row[col_name]).strip() if col_name and pd.notna(row[col_name]) else "Verified Participant",
-                        "phone": masked_phone,
-                        "ro_code": str(row[col_ro_code]).strip() if col_ro_code and pd.notna(row[col_ro_code]) else "",
-                        "ro_name": str(row[col_ro_name]).strip() if col_ro_name and pd.notna(row[col_ro_name]) else "",
-                        "sales_area": str(row[col_area]).strip() if col_area and pd.notna(row[col_area]) else "",
-                        "bill_no": str(row[col_bill]).strip() if col_bill and pd.notna(row[col_bill]) else "",
-                        "prize": str(row[col_prize]).strip() if col_prize and pd.notna(row[col_prize]) else default_prize
-                    })
-                if parsed:
-                    records = parsed
-            except Exception:
-                records = None
-
-        if not records:
-            records = EMBEDDED_19_PLUS_1
-
-        res_df = pd.DataFrame(records)
-        grand_df = res_df[res_df["rank"] == 1]
-        if grand_df.empty:
-            grand_winner = res_df.iloc[0].to_dict()
-            runners_up = res_df.iloc[1:20].sort_values(by="rank", ascending=False).to_dict("records")
+        if st.session_state.admin_stage_finished:
+            search_q = st.text_input(
+                "Search Bill / Winner / Phone",
+                value="",
+                placeholder="Type keyword...",
+                key="admin_winner_search"
+            ).strip().lower()
         else:
-            grand_winner = grand_df.iloc[0].to_dict()
-            runners_up = (
-                res_df[res_df["rank"] != 1]
-                .sort_values(by="rank", ascending=False)
-                .head(19)
-                .to_dict("records")
-            )
-        return res_df, runners_up, grand_winner
+            search_q = ""
 
-    if "admin_reveal_list_done" not in st.session_state:
-        st.session_state.admin_reveal_list_done = False
-    if "admin_reveal_iphone_done" not in st.session_state:
-        st.session_state.admin_reveal_iphone_done = False
-
-    df_all_winners, runners_up_list, grand_iphone_winner = load_admin_winners()
-
-    with st.sidebar:
-        area_opts = ["All Sales Areas"] + sorted(df_all_winners["sales_area"].unique().tolist())
-        area_sel = st.selectbox("Filter Sales Area", area_opts, index=0, key="admin_winner_area_filter")
-
-        ro_opts = ["All Retail Outlets"] + sorted(
-            [f"{r['ro_code']} - {r['ro_name']}" for _, r in df_all_winners[["ro_code", "ro_name"]].drop_duplicates().iterrows()]
-        )
-        ro_sel = st.selectbox("Filter Retail Outlet", ro_opts, index=0, key="admin_winner_ro_filter")
-
-    # Top Header Row matching screenshot (Title + Subtitle left | Logged in + Logout right)
     hdr_l, hdr_r = st.columns([3.2, 1])
     with hdr_l:
         st.title("Executive Dashboard")
@@ -612,28 +615,115 @@ if st.session_state.user_role == "admin":
             unsafe_allow_html=True
         )
         if st.button("Logout", use_container_width=True, key="admin_top_logout"):
-            st.session_state.admin_reveal_list_done = False
-            st.session_state.admin_reveal_iphone_done = False
+            st.session_state.admin_step = None
+            st.session_state.admin_stage_finished = False
+            st.session_state.admin_group_choice_idx = {g: 0 for g in range(1, 21)}
             logout()
 
     st.divider()
 
-    # KPI Summary Strip with Left Saffron Accent Bars (matching screenshot)
-    declared_cnt = 20 if st.session_state.admin_reveal_iphone_done else (19 if st.session_state.admin_reveal_list_done else 0)
+    # ==========================================================================
+    # STAGE 1: STEP-BY-STEP COUNTDOWN REVEAL (20TH -> 1ST)
+    # ==========================================================================
+    if not st.session_state.admin_stage_finished:
+        if st.session_state.admin_step is None:
+            st.markdown(
+                '<div class="dark-box" style="text-align:center;padding:42px 24px;max-width:720px;margin:16px auto;">'
+                '<div style="font-size:20px;font-weight:700;color:#ffffff;margin-bottom:8px;">Reveal the Winners</div>'
+                '<div style="font-size:13px;color:#808495;margin-bottom:22px;">Official Mega Lucky Draw Countdown (20th Position to 1st Position)</div>'
+                '</div>',
+                unsafe_allow_html=True
+            )
+            c_l, c_m, c_r = st.columns([1.3, 1.6, 1.3])
+            with c_m:
+                if st.button("Reveal the 20th Winner..!", use_container_width=True, key="btn_reveal_20th_start"):
+                    st.session_state.admin_step = 20
+                    st.rerun()
+        else:
+            step_no = int(st.session_state.admin_step)
+            w = get_active_winner_for_group(step_no)
+            ord_txt = ordinal_label(step_no)
+            prize_title = "Apple iPhone 17 Pro Max (1st Prize)" if step_no == 1 else "vivo 5G Smartphone"
+            pool_size = len(grouped_candidates[step_no])
+            choice_num = (st.session_state.admin_group_choice_idx.get(step_no, 0) % pool_size) + 1
+
+            st.markdown(
+                f'<div class="dark-box" style="max-width:860px;margin:10px auto 18px auto;">'
+                f'<div class="dark-box-header">'
+                f'<span class="dark-box-title">{ord_txt} Winner — Group {w["group_name"]}</span>'
+                f'<span class="dark-pill">Candidate {choice_num} of {pool_size} in Group {w["group_name"]}</span>'
+                f'</div>'
+                f'<div style="font-size:26px;font-weight:700;color:#ffffff;margin-bottom:4px;">{w["customer_name"]}</div>'
+                f'<div style="font-size:14px;font-weight:600;color:#f37022;margin-bottom:10px;">{prize_title}</div>'
+                f'<div class="winner-detail-grid">'
+                f'<div class="winner-detail-cell"><div class="winner-detail-lbl">Retail Outlet</div><div class="winner-detail-val">{w["ro_name"]} ({w["ro_code"]})</div></div>'
+                f'<div class="winner-detail-cell"><div class="winner-detail-lbl">Sales Area</div><div class="winner-detail-val">{w["sales_area"]}</div></div>'
+                f'<div class="winner-detail-cell"><div class="winner-detail-lbl">District</div><div class="winner-detail-val">{w["district"]}</div></div>'
+                f'<div class="winner-detail-cell"><div class="winner-detail-lbl">Mobile Number</div><div class="winner-detail-val">{w["phone_number"]}</div></div>'
+                f'<div class="winner-detail-cell"><div class="winner-detail-lbl">Bill / Amount</div><div class="winner-detail-val">Bill {w["bill_number"]} • Rs. {w["amount"]}</div></div>'
+                f'<div class="winner-detail-cell"><div class="winner-detail-lbl">Fuel / Entry ID</div><div class="winner-detail-val">{w["fuel_grade"]} • #{w["entry_id"]}</div></div>'
+                f'</div>'
+                f'</div>',
+                unsafe_allow_html=True
+            )
+
+            btn_c1, btn_c2 = st.columns([1, 1], gap="medium")
+            with btn_c1:
+                if st.button("Choose Another", use_container_width=True, key=f"btn_choose_another_{step_no}"):
+                    st.session_state.admin_group_choice_idx[step_no] = (
+                        st.session_state.admin_group_choice_idx.get(step_no, 0) + 1
+                    ) % pool_size
+                    st.rerun()
+
+            with btn_c2:
+                if step_no > 1:
+                    next_ord = ordinal_label(step_no - 1)
+                    if st.button(f"Reveal {next_ord} Winner", use_container_width=True, key=f"btn_reveal_next_{step_no}"):
+                        st.session_state.admin_step = step_no - 1
+                        st.rerun()
+                else:
+                    if st.button("Finish", use_container_width=True, key="btn_finish_reveal"):
+                        st.session_state.admin_stage_finished = True
+                        st.rerun()
+
+        st.stop()
+
+    # ==========================================================================
+    # STAGE 2: EXECUTIVE DASHBOARD & FINAL WINNERS LIST (20TH TO 1ST)
+    # ==========================================================================
+    final_20_records = []
+    for g_no in range(20, 0, -1):
+        w = get_active_winner_for_group(g_no)
+        final_20_records.append({
+            "position": g_no,
+            "prize": "Apple iPhone 17 Pro Max" if g_no == 1 else "vivo 5G Smartphone",
+            **w
+        })
+
+    df_final_20 = pd.DataFrame(final_20_records)
+
+    with st.sidebar:
+        area_opts = ["All Sales Areas"] + sorted(df_final_20["sales_area"].unique().tolist())
+        area_sel = st.selectbox("Filter Sales Area", area_opts, index=0, key="admin_winner_area_filter")
+
+        ro_opts = ["All Retail Outlets"] + sorted(
+            [f"{r['ro_code']} - {r['ro_name']}" for _, r in df_final_20[["ro_code", "ro_name"]].drop_duplicates().iterrows()]
+        )
+        ro_sel = st.selectbox("Filter Retail Outlet", ro_opts, index=0, key="admin_winner_ro_filter")
+
     k1, k2, k3, k4 = st.columns(4)
     k1.metric("Total Winners", "20")
     k2.metric("Smartphone Winners", "19")
     k3.metric("Grand Prize (iPhone)", "1")
-    k4.metric("Winners Declared", f"{declared_cnt} / 20")
+    k4.metric("Sales Areas Represented", f"{df_final_20['sales_area'].nunique()}")
 
     st.divider()
 
-    # Middle Section: Sales Area Chart (Left) + 1st Prize Grand Winner Box (Right)
     mid_left, mid_right = st.columns([1.85, 1.15], gap="medium")
 
     with mid_left:
         area_counts = (
-            df_all_winners.groupby("sales_area")
+            df_final_20.groupby("sales_area")
             .size()
             .reset_index(name="winners")
             .sort_values(by=["winners", "sales_area"], ascending=[False, True])
@@ -669,7 +759,7 @@ if st.session_state.user_role == "admin":
             f'<div class="dark-box">'
             f'<div class="dark-box-header">'
             f'<span class="dark-box-title">Sales Area Winners Distribution</span>'
-            f'<span class="dark-pill">8 Sales Areas</span>'
+            f'<span class="dark-pill">20 Final Winners</span>'
             f'</div>'
             f'<div class="area-bar-chart">{bars_html}</div>'
             f'</div>',
@@ -677,138 +767,70 @@ if st.session_state.user_role == "admin":
         )
 
     with mid_right:
-        if not st.session_state.admin_reveal_iphone_done:
-            status_msg = "Ready to reveal 1st prize" if st.session_state.admin_reveal_list_done else "Reveal 20th to 2nd winners first"
-            st.markdown(
-                f'<div class="dark-box">'
-                f'<div class="dark-box-header">'
-                f'<span class="dark-box-title">1st Prize Grand Winner</span>'
-                f'<span class="dark-pill">Rank #1</span>'
-                f'</div>'
-                f'<div style="font-size:22px;font-weight:700;color:#f37022;margin-bottom:6px;">Apple iPhone 17 Pro Max</div>'
-                f'<div style="font-size:13px;color:#808495;">Grand prize winner slot for Position #1.</div>'
-                f'<div class="iphone-inner-box">'
-                f'<div style="font-size:12px;color:#808495;">Status</div>'
-                f'<div style="font-size:14px;font-weight:700;color:#fafafa;margin-top:2px;">{status_msg}</div>'
-                f'</div>'
-                f'</div>',
-                unsafe_allow_html=True
-            )
-        else:
-            gw = grand_iphone_winner
-            st.markdown(
-                f'<div class="dark-box" style="border-color:#f37022;">'
-                f'<div class="dark-box-header">'
-                f'<span class="dark-box-title" style="color:#f37022;">1st Prize Grand Winner</span>'
-                f'<span class="dark-pill">Rank #1 Declared</span>'
-                f'</div>'
-                f'<div style="font-size:22px;font-weight:700;color:#ffffff;margin-bottom:2px;">{gw["name"]}</div>'
-                f'<div style="font-size:13px;font-weight:600;color:#f37022;margin-bottom:8px;">Apple iPhone 17 Pro Max</div>'
-                f'<div class="iphone-inner-box">'
-                f'<div style="font-size:13px;color:#fafafa;"><strong>Mobile:</strong> {gw["phone"]} | <strong>Bill:</strong> {gw["bill_no"]}</div>'
-                f'<div style="font-size:13px;color:#cbd5e1;margin-top:4px;"><strong>Outlet:</strong> {gw["ro_name"]} ({gw["ro_code"]})</div>'
-                f'<div style="font-size:13px;color:#cbd5e1;margin-top:2px;"><strong>Sales Area:</strong> {gw["sales_area"]}</div>'
-                f'</div>'
-                f'</div>',
-                unsafe_allow_html=True
-            )
-
-    st.divider()
-
-    # Bottom Section: Official Winners List (20th to 1st)
-    hdr_list_l, hdr_list_r = st.columns([3, 1.2])
-    with hdr_list_l:
-        st.subheader("Winners List (20th to 1st)")
-    with hdr_list_r:
-        if st.session_state.admin_reveal_list_done:
-            if not st.session_state.admin_reveal_iphone_done:
-                if st.button("Reveal 1st Prize (iPhone)", use_container_width=True, key="btn_admin_reveal_iphone_top"):
-                    with st.spinner("Revealing 1st prize winner..."):
-                        time.sleep(0.8)
-                    st.session_state.admin_reveal_iphone_done = True
-                    st.rerun()
-            else:
-                if st.button("Reset Reveal", use_container_width=True, key="btn_admin_reset_reveal"):
-                    st.session_state.admin_reveal_list_done = False
-                    st.session_state.admin_reveal_iphone_done = False
-                    st.rerun()
-
-    if not st.session_state.admin_reveal_list_done:
+        gw = get_active_winner_for_group(1)
         st.markdown(
-            '<div class="dark-box" style="text-align:center;padding:28px 20px;">'
-            '<div style="font-size:16px;font-weight:700;color:#ffffff;margin-bottom:6px;">Ready to Reveal Winners (20th to 2nd Position)</div>'
-            '<div style="font-size:13px;color:#808495;">Click below to display the 19 winners from Position #20 down to Position #2, followed by the 1st Prize iPhone winner.</div>'
-            '</div>',
-            unsafe_allow_html=True
-        )
-        b1, b2, b3 = st.columns([1.2, 2, 1.2])
-        with b2:
-            if st.button("Reveal 20th to 2nd Winners", use_container_width=True, key="btn_admin_reveal_20_to_2"):
-                prog = st.progress(0, text="Loading winners...")
-                for pct in range(0, 101, 25):
-                    time.sleep(0.1)
-                    prog.progress(pct, text=f"Loading winners... {pct}%")
-                prog.empty()
-                st.session_state.admin_reveal_list_done = True
-                st.rerun()
-    else:
-        visible_rows = list(runners_up_list)
-        if st.session_state.admin_reveal_iphone_done:
-            visible_rows.append(grand_iphone_winner)
-
-        filtered_rows = []
-        for w in visible_rows:
-            if area_sel != "All Sales Areas" and w["sales_area"] != area_sel:
-                continue
-            if ro_sel != "All Retail Outlets":
-                ro_code_filter = ro_sel.split(" - ")[0]
-                if w["ro_code"] != ro_code_filter:
-                    continue
-            if search_q:
-                blob = f"{w['rank']} {w['name']} {w['ro_code']} {w['ro_name']} {w['sales_area']} {w['bill_no']} {w['phone']}".lower()
-                if search_q not in blob:
-                    continue
-            filtered_rows.append(w)
-
-        table_rows_html = ""
-        for idx, w in enumerate(filtered_rows):
-            is_first = (w["rank"] == 1)
-            row_cls = "first-prize-row" if is_first else ""
-            prize_txt = w["prize"] if w.get("prize") else ("Apple iPhone 17 Pro Max" if is_first else "vivo 5G Smartphone")
-            prize_color = "#f37022" if is_first else "#fafafa"
-            table_rows_html += (
-                f'<tr class="{row_cls}" style="animation-delay: {round(idx * 0.025, 3)}s;">'
-                f'<td style="font-weight:700;color:#f37022;">#{w["rank"]}</td>'
-                f'<td style="font-weight:700;color:#ffffff;">{w["name"]}</td>'
-                f'<td style="color:#cbd5e1;">{w["ro_name"]} ({w["ro_code"]})</td>'
-                f'<td style="color:#cbd5e1;">{w["sales_area"]}</td>'
-                f'<td style="font-weight:700;color:{prize_color};">{prize_txt}</td>'
-                f'<td style="color:#808495;">{w["phone"]} | Bill: {w["bill_no"]}</td>'
-                f'</tr>'
-            )
-
-        if not table_rows_html:
-            table_rows_html = '<tr><td colspan="6" style="text-align:center;color:#808495;padding:18px;">No matching winners found.</td></tr>'
-
-        st.markdown(
-            f'<div style="overflow-x:auto;">'
-            f'<table class="dark-winners-table">'
-            f'<thead><tr><th>Position</th><th>Winner Name</th><th>Retail Outlet</th><th>Sales Area</th><th>Prize</th><th>Mobile &amp; Bill No.</th></tr></thead>'
-            f'<tbody>{table_rows_html}</tbody>'
-            f'</table>'
+            f'<div class="dark-box" style="border-color:#f37022;">'
+            f'<div class="dark-box-header">'
+            f'<span class="dark-box-title" style="color:#f37022;">1st Prize Grand Winner</span>'
+            f'<span class="dark-pill">Rank #1</span>'
+            f'</div>'
+            f'<div style="font-size:22px;font-weight:700;color:#ffffff;margin-bottom:2px;">{gw["customer_name"]}</div>'
+            f'<div style="font-size:13px;font-weight:600;color:#f37022;margin-bottom:8px;">Apple iPhone 17 Pro Max</div>'
+            f'<div class="iphone-inner-box">'
+            f'<div style="font-size:13px;color:#fafafa;"><strong>Mobile:</strong> {gw["phone_number"]} | <strong>Bill:</strong> {gw["bill_number"]}</div>'
+            f'<div style="font-size:13px;color:#cbd5e1;margin-top:4px;"><strong>Outlet:</strong> {gw["ro_name"]} ({gw["ro_code"]})</div>'
+            f'<div style="font-size:13px;color:#cbd5e1;margin-top:2px;"><strong>Sales Area:</strong> {gw["sales_area"]}</div>'
+            f'</div>'
             f'</div>',
             unsafe_allow_html=True
         )
 
-        if not st.session_state.admin_reveal_iphone_done:
-            st.write("")
-            g1, g2, g3 = st.columns([1.2, 2, 1.2])
-            with g2:
-                if st.button("Reveal Grand iPhone Winner (1st Prize)", use_container_width=True, key="btn_admin_reveal_iphone_bottom"):
-                    with st.spinner("Revealing 1st prize winner..."):
-                        time.sleep(0.8)
-                    st.session_state.admin_reveal_iphone_done = True
-                    st.rerun()
+    st.divider()
+
+    st.subheader("Winners List (20th to 1st)")
+
+    filtered_rows = []
+    for w in final_20_records:
+        if area_sel != "All Sales Areas" and w["sales_area"] != area_sel:
+            continue
+        if ro_sel != "All Retail Outlets":
+            ro_code_filter = ro_sel.split(" - ")[0]
+            if w["ro_code"] != ro_code_filter:
+                continue
+        if search_q:
+            blob = f"{w['position']} {w['customer_name']} {w['ro_code']} {w['ro_name']} {w['sales_area']} {w['bill_number']} {{w['phone_number']}}".lower()
+            if search_q not in blob:
+                continue
+        filtered_rows.append(w)
+
+    table_rows_html = ""
+    for idx, w in enumerate(filtered_rows):
+        is_first = (w["position"] == 1)
+        row_cls = "first-prize-row" if is_first else ""
+        prize_color = "#f37022" if is_first else "#fafafa"
+        table_rows_html += (
+            f'<tr class="{row_cls}" style="animation-delay: {round(idx * 0.025, 3)}s;">'
+            f'<td style="font-weight:700;color:#f37022;">#{w["position"]}</td>'
+            f'<td style="font-weight:700;color:#ffffff;">{w["customer_name"]}</td>'
+            f'<td style="color:#cbd5e1;">{w["ro_name"]} ({w["ro_code"]})</td>'
+            f'<td style="color:#cbd5e1;">{w["sales_area"]}</td>'
+            f'<td style="font-weight:700;color:{prize_color};">{w["prize"]}</td>'
+            f'<td style="color:#808495;">{w["phone_number"]} | Bill: {w["bill_number"]}</td>'
+            f'</tr>'
+        )
+
+    if not table_rows_html:
+        table_rows_html = '<tr><td colspan="6" style="text-align:center;color:#808495;padding:18px;">No matching winners found.</td></tr>'
+
+    st.markdown(
+        f'<div style="overflow-x:auto;">'
+        f'<table class="dark-winners-table">'
+        f'<thead><tr><th>Position</th><th>Winner Name</th><th>Retail Outlet</th><th>Sales Area</th><th>Prize</th><th>Mobile &amp; Bill No.</th></tr></thead>'
+        f'<tbody>{table_rows_html}</tbody>'
+        f'</table>'
+        f'</div>',
+        unsafe_allow_html=True
+    )
 
     st.stop()
 
