@@ -728,6 +728,7 @@ if st.session_state.user_role == "admin":
             pool_size = len(grouped_candidates[step_no])
             choice_num = (st.session_state.admin_group_choice_idx.get(step_no, 0) % pool_size) + 1
 
+            st.balloons()
             st.markdown(
                 f'<div class="dark-box winner-card-anim" style="max-width:860px;margin:10px auto 18px auto;">'
                 f'<div class="dark-box-header">'
