@@ -735,7 +735,7 @@ if st.session_state.user_role == "admin":
                 f'<div class="dark-box winner-card-anim" style="max-width:860px;margin:10px auto 18px auto;">'
                 f'<div class="dark-box-header">'
                 f'<div style="font-size:26px;font-weight:700;color:#ffffff;margin:0;">{w["customer_name"]}</div>'
-                f'<span class="dark-pill" style="font-size:17px;">{ord_txt} Winner — Group {w["group_name"]}</span>'
+                f'<span class="dark-pill" style="font-size:15px;">{ord_txt} Winner — Group {w["group_name"]}</span>'
                 f'</div>'
                 f'<div style="font-size:14px;font-weight:600;color:#f37022;margin-bottom:10px;">{prize_title}</div>'
                 f'<div class="winner-detail-grid">'
