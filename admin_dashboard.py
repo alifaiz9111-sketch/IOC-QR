@@ -543,6 +543,46 @@ if st.session_state.user_role == "admin":
                 grid-template-columns: 1fr;
             }
         }
+
+        @keyframes winnerCardPop {
+            0% {
+                opacity: 0;
+                transform: translateY(16px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .pre-reveal-box {
+            background-color: #0e1117;
+            border: 1px solid #f37022;
+            border-radius: 10px;
+            padding: 34px 24px;
+            max-width: 860px;
+            margin: 10px auto 18px auto;
+            text-align: center;
+        }
+        .pre-reveal-bar-wrap {
+            width: 100%;
+            max-width: 440px;
+            height: 6px;
+            background-color: #161a23;
+            border: 1px solid #262730;
+            border-radius: 999px;
+            margin: 14px auto 0 auto;
+            overflow: hidden;
+        }
+        .pre-reveal-bar-fill {
+            height: 100%;
+            background-color: #f37022;
+            border-radius: 999px;
+            transition: width 0.12s ease-out;
+        }
+        .winner-card-anim {
+            animation: winnerCardPop 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
         </style>
         """,
         unsafe_allow_html=True
@@ -623,8 +663,41 @@ if st.session_state.user_role == "admin":
     st.divider()
 
     # ==========================================================================
-    # STAGE 1: STEP-BY-STEP COUNTDOWN REVEAL (20TH -> 1ST)
+    # STAGE 1: STEP-BY-STEP COUNTDOWN REVEAL (20TH -> 1ST) WITH ANIMATION
     # ==========================================================================
+    if "admin_reveal_anim_mode" not in st.session_state:
+        st.session_state.admin_reveal_anim_mode = None
+
+    def play_pre_reveal_animation(target_pos: int, reroll: bool = False):
+        pos_lbl = ordinal_label(target_pos)
+        grp_let = grouped_candidates[target_pos][0]["group_name"]
+        grp_pool = grouped_candidates[target_pos]
+        heading_txt = (
+            f"Selecting Alternate Winner — {pos_lbl} Position (Group {grp_let})"
+            if reroll
+            else f"Drawing Winner — {pos_lbl} Position (Group {grp_let})"
+        )
+        frames = [
+            (grp_pool[0]["ro_name"], 20),
+            (grp_pool[-1]["ro_name"], 45),
+            (grp_pool[len(grp_pool) // 2]["ro_name"], 70),
+            (grp_pool[0]["ro_name"], 92),
+            ("Winner Selected", 100),
+        ]
+        placeholder = st.empty()
+        for frame_outlet, pct in frames:
+            placeholder.markdown(
+                f'<div class="pre-reveal-box">'
+                f'<div style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f37022;margin-bottom:8px;">{heading_txt}</div>'
+                f'<div style="font-size:24px;font-weight:700;color:#ffffff;margin-bottom:6px;">{frame_outlet}</div>'
+                f'<div style="font-size:13px;color:#808495;">Group {grp_let} Verification • {pct}%</div>'
+                f'<div class="pre-reveal-bar-wrap"><div class="pre-reveal-bar-fill" style="width:{pct}%;"></div></div>'
+                f'</div>',
+                unsafe_allow_html=True
+            )
+            time.sleep(0.18 if target_pos > 1 else 0.28)
+        placeholder.empty()
+
     if not st.session_state.admin_stage_finished:
         if st.session_state.admin_step is None:
             st.markdown(
@@ -639,9 +712,16 @@ if st.session_state.user_role == "admin":
             with c_m:
                 if st.button("Reveal the 20th Winner..!", use_container_width=True, key="btn_reveal_20th_start"):
                     st.session_state.admin_step = 20
+                    st.session_state.admin_reveal_anim_mode = "draw"
                     st.rerun()
         else:
             step_no = int(st.session_state.admin_step)
+
+            if st.session_state.admin_reveal_anim_mode:
+                is_reroll = (st.session_state.admin_reveal_anim_mode == "reroll")
+                st.session_state.admin_reveal_anim_mode = None
+                play_pre_reveal_animation(step_no, reroll=is_reroll)
+
             w = get_active_winner_for_group(step_no)
             ord_txt = ordinal_label(step_no)
             prize_title = "Apple iPhone 17 Pro Max (1st Prize)" if step_no == 1 else "vivo 5G Smartphone"
@@ -649,7 +729,7 @@ if st.session_state.user_role == "admin":
             choice_num = (st.session_state.admin_group_choice_idx.get(step_no, 0) % pool_size) + 1
 
             st.markdown(
-                f'<div class="dark-box" style="max-width:860px;margin:10px auto 18px auto;">'
+                f'<div class="dark-box winner-card-anim" style="max-width:860px;margin:10px auto 18px auto;">'
                 f'<div class="dark-box-header">'
                 f'<span class="dark-box-title">{ord_txt} Winner — Group {w["group_name"]}</span>'
                 f'<span class="dark-pill">Candidate {choice_num} of {pool_size} in Group {w["group_name"]}</span>'
@@ -674,6 +754,7 @@ if st.session_state.user_role == "admin":
                     st.session_state.admin_group_choice_idx[step_no] = (
                         st.session_state.admin_group_choice_idx.get(step_no, 0) + 1
                     ) % pool_size
+                    st.session_state.admin_reveal_anim_mode = "reroll"
                     st.rerun()
 
             with btn_c2:
@@ -681,6 +762,7 @@ if st.session_state.user_role == "admin":
                     next_ord = ordinal_label(step_no - 1)
                     if st.button(f"Reveal {next_ord} Winner", use_container_width=True, key=f"btn_reveal_next_{step_no}"):
                         st.session_state.admin_step = step_no - 1
+                        st.session_state.admin_reveal_anim_mode = "draw"
                         st.rerun()
                 else:
                     if st.button("Finish", use_container_width=True, key="btn_finish_reveal"):
