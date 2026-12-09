@@ -580,7 +580,7 @@ if st.session_state.user_role == "admin":
             transition: width 0.12s ease-out;
         }
         .winner-card-anim {
-            animation: winnerCardPop 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: winnerCardPop 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
         </style>
@@ -671,36 +671,31 @@ if st.session_state.user_role == "admin":
     def play_pre_reveal_animation(target_pos: int, reroll: bool = False):
         pos_lbl = ordinal_label(target_pos)
         grp_let = grouped_candidates[target_pos][0]["group_name"]
-        grp_pool = grouped_candidates[target_pos]
         heading_txt = (
             f"Selecting Alternate Winner — {pos_lbl} Position (Group {grp_let})"
             if reroll
             else f"Drawing Winner — {pos_lbl} Position (Group {grp_let})"
         )
-        frames = [
-            (grp_pool[0]["ro_name"], 12),
-            (grp_pool[-1]["ro_name"], 25),
-            (grp_pool[len(grp_pool) // 2]["ro_name"], 38),
-            (grp_pool[0]["ro_name"], 52),
-            (grp_pool[-1]["ro_name"], 65),
-            (grp_pool[len(grp_pool) // 2]["ro_name"], 78),
-            (grp_pool[0]["ro_name"], 90),
-            ("Winner Selected", 100),
+        sequence = [
+            ("Reward Draw in Progress...", 1.5, 16),
+            ("Finding the Lucky Customer...", 2.5, 42),
+            ("Reward Draw in Progress...", 1.5, 58),
+            ("Finding the Lucky Customer...", 2.5, 82),
+            ("The Winning Entry Has Been Selected!", 2.0, 95),
+            ("Congratulations!", 1.5, 100),
         ]
-        # 8 frames: ~3.6 seconds for 20th..2nd (0.45s/frame) and ~4.8 seconds for 1st Prize (0.60s/frame)
-        step_delay = 0.45 if target_pos > 1 else 0.60
         placeholder = st.empty()
-        for frame_outlet, pct in frames:
+        for anim_txt, dur_sec, pct in sequence:
             placeholder.markdown(
                 f'<div class="pre-reveal-box">'
-                f'<div style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f37022;margin-bottom:8px;">{heading_txt}</div>'
-                f'<div style="font-size:24px;font-weight:700;color:#ffffff;margin-bottom:6px;">{frame_outlet}</div>'
-                f'<div style="font-size:13px;color:#808495;">Group {grp_let} Verification • {pct}%</div>'
+                f'<div style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f37022;margin-bottom:10px;">{heading_txt}</div>'
+                f'<div style="font-size:25px;font-weight:700;color:#ffffff;margin-bottom:6px;">{anim_txt}</div>'
+                f'<div style="font-size:13px;color:#808495;">Group {grp_let} • {pct}%</div>'
                 f'<div class="pre-reveal-bar-wrap"><div class="pre-reveal-bar-fill" style="width:{pct}%;"></div></div>'
                 f'</div>',
                 unsafe_allow_html=True
             )
-            time.sleep(step_delay)
+            time.sleep(dur_sec)
         placeholder.empty()
 
     if not st.session_state.admin_stage_finished:
