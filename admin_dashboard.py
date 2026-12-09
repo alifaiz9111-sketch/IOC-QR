@@ -583,60 +583,6 @@ if st.session_state.user_role == "admin":
             animation: winnerCardPop 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
-
-        @keyframes fireworkBurst {
-            0% {
-                transform: translate(0, 0) scale(0.3);
-                opacity: 1;
-            }
-            70% {
-                opacity: 1;
-            }
-            100% {
-                transform: translate(var(--tx), var(--ty)) scale(1.15);
-                opacity: 0;
-            }
-        }
-        @keyframes fireworkFlash {
-            0% {
-                opacity: 0;
-                transform: scale(0.4);
-            }
-            35% {
-                opacity: 0.95;
-                transform: scale(1.1);
-            }
-            100% {
-                opacity: 0;
-                transform: scale(1.5);
-            }
-        }
-        .fireworks-overlay {
-            position: relative;
-            width: 100%;
-            height: 0;
-            overflow: visible;
-            pointer-events: none;
-            z-index: 25;
-        }
-        .fw-spark {
-            position: absolute;
-            top: 24px;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            animation: fireworkBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .fw-ring {
-            position: absolute;
-            top: -4px;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            border: 2px solid #f37022;
-            animation: fireworkFlash 1.1s ease-out forwards;
-        }
-
         </style>
         """,
         unsafe_allow_html=True
@@ -752,28 +698,6 @@ if st.session_state.user_role == "admin":
             time.sleep(dur_sec)
         placeholder.empty()
 
-    def build_fireworks_html(is_grand: bool = False) -> str:
-        # Multi-point bursts using IndianOil saffron (#f37022), gold (#fbbf24), cyan (#38bdf8), emerald (#34d399), and white (#ffffff)
-        sparks = []
-        centers = ["18%", "50%", "82%"] if is_grand else ["25%", "75%"]
-        colors = ["#f37022", "#fbbf24", "#38bdf8", "#34d399", "#ffffff", "#fb923c"]
-        angles_xy = [
-            ("0px", "-58px"), ("42px", "-42px"), ("58px", "0px"), ("42px", "42px"),
-            ("0px", "58px"), ("-42px", "42px"), ("-58px", "0px"), ("-42px", "-42px"),
-            ("26px", "-52px"), ("52px", "-24px"), ("-26px", "-52px"), ("-52px", "-24px"),
-        ]
-        for c_idx, cx in enumerate(centers):
-            ring_color = "#f37022" if c_idx % 2 == 0 else "#fbbf24"
-            sparks.append(f'<div class="fw-ring" style="left:calc({cx} - 30px);border-color:{ring_color};"></div>')
-            for s_idx, (tx, ty) in enumerate(angles_xy):
-                col = colors[(c_idx * 3 + s_idx) % len(colors)]
-                delay = round(0.04 * (s_idx % 4), 2)
-                sparks.append(
-                    f'<div class="fw-spark" style="left:{cx};background-color:{col};'
-                    f'box-shadow:0 0 8px {col};--tx:{tx};--ty:{ty};animation-delay:{delay}s;"></div>'
-                )
-        return f'<div class="fireworks-overlay">{"".join(sparks)}</div>'
-
     if not st.session_state.admin_stage_finished:
         if st.session_state.admin_step is None:
             st.markdown(
@@ -804,9 +728,7 @@ if st.session_state.user_role == "admin":
             pool_size = len(grouped_candidates[step_no])
             choice_num = (st.session_state.admin_group_choice_idx.get(step_no, 0) % pool_size) + 1
 
-            fw_burst_html = build_fireworks_html(is_grand=(step_no == 1))
             st.markdown(
-                f'{fw_burst_html}'
                 f'<div class="dark-box winner-card-anim" style="max-width:860px;margin:10px auto 18px auto;">'
                 f'<div class="dark-box-header">'
                 f'<span class="dark-box-title">{ord_txt} Winner — Group {w["group_name"]}</span>'
