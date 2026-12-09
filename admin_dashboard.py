@@ -580,7 +580,7 @@ if st.session_state.user_role == "admin":
             transition: width 0.12s ease-out;
         }
         .winner-card-anim {
-            animation: winnerCardPop 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: winnerCardPop 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
         </style>
@@ -678,12 +678,17 @@ if st.session_state.user_role == "admin":
             else f"Drawing Winner — {pos_lbl} Position (Group {grp_let})"
         )
         frames = [
-            (grp_pool[0]["ro_name"], 20),
-            (grp_pool[-1]["ro_name"], 45),
-            (grp_pool[len(grp_pool) // 2]["ro_name"], 70),
-            (grp_pool[0]["ro_name"], 92),
+            (grp_pool[0]["ro_name"], 12),
+            (grp_pool[-1]["ro_name"], 25),
+            (grp_pool[len(grp_pool) // 2]["ro_name"], 38),
+            (grp_pool[0]["ro_name"], 52),
+            (grp_pool[-1]["ro_name"], 65),
+            (grp_pool[len(grp_pool) // 2]["ro_name"], 78),
+            (grp_pool[0]["ro_name"], 90),
             ("Winner Selected", 100),
         ]
+        # 8 frames: ~3.6 seconds for 20th..2nd (0.45s/frame) and ~4.8 seconds for 1st Prize (0.60s/frame)
+        step_delay = 0.45 if target_pos > 1 else 0.60
         placeholder = st.empty()
         for frame_outlet, pct in frames:
             placeholder.markdown(
@@ -695,7 +700,7 @@ if st.session_state.user_role == "admin":
                 f'</div>',
                 unsafe_allow_html=True
             )
-            time.sleep(0.18 if target_pos > 1 else 0.28)
+            time.sleep(step_delay)
         placeholder.empty()
 
     if not st.session_state.admin_stage_finished:
