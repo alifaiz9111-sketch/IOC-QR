@@ -677,12 +677,12 @@ if st.session_state.user_role == "admin":
             else f"Drawing Winner — {pos_lbl} Position (Group {grp_let})"
         )
         sequence = [
-            ("Reward Draw in Progress...", 1.5, 16),
-            ("Finding the Lucky Customer...", 2.5, 42),
-            ("Reward Draw in Progress...", 1.5, 58),
-            ("Finding the Lucky Customer...", 2.5, 82),
-            ("The Winning Entry Has Been Selected!", 2.0, 95),
-            ("Congratulations!", 1.5, 100),
+            ("Reward Draw in Progress...", 1, 16),
+            ("Finding the Lucky Customer...", 1.5, 42),
+            ("Reward Draw in Progress...", 1, 58),
+            ("Finding the Lucky Customer...", 1.5, 82),
+            ("The Winning Entry Has Been Selected!", 1, 95),
+            ("Congratulations!", 1, 100),
         ]
         placeholder = st.empty()
         for anim_txt, dur_sec, pct in sequence:
